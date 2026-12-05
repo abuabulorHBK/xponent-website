@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XPONENT — Official Music &amp; Releases</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      overflow-x: hidden;
+      padding-bottom: 75px;
+      /* Space for sticky audio player */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.7;
+    }
+
+    /* 1. TOP NAVIGATION BAR */
+    .navbar {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      height: 60px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-socials {
+      display: flex;
+      gap: 15px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* 2. HERO SECTION */
+    .hero {
+      position: relative;
+      height: 75vh;
+      min-height: 500px;
+      background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.25) 100%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.1) 60%),
+        url('assets/images/hero/xponent-hero.jpg') center 22%/cover no-repeat;
+      background-color: #0a0a0a;
+      display: flex;
+      align-items: flex-end;
+      padding: 60px 10%;
+      color: #ffffff;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 5.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-actions span {
+      margin: 0 8px;
+      opacity: 0.4;
+    }
+
+    /* 3. MUSIC RELEASES GRID */
+    .music-section {
+      position: relative;
+      background-color: #ffffff;
+      padding: 70px 10% 90px;
+      scroll-margin-top: 60px;
+    }
+
+    /* PLATFORM SELECTOR ("LISTEN ON") */
+    .platform-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 42px;
+    }
+
+    .platform-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #888888;
+      margin-right: 8px;
+    }
+
+    .platform-pill {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #dddddd;
+      padding: 7px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .platform-pill:hover {
+      border-color: #111111;
+    }
+
+    .platform-pill.active {
+      background: #0a0a0a;
+      color: #ffffff;
+      border-color: #0a0a0a;
+    }
+
+    .releases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .release-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #111111;
+      margin-bottom: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cover-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: grayscale(100%) contrast(115%);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .cover-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      color: #ffffff;
+      font-size: 2.2rem;
+    }
+
+    .cover-wrapper:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0%) contrast(105%);
+    }
+
+    .cover-wrapper:hover .cover-play-overlay,
+    .release-card.is-playing .cover-play-overlay {
+      opacity: 1;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 7px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .release-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+
+    .release-artist {
+      font-size: 0.72rem;
+      color: #777777;
+      margin-bottom: 12px;
+    }
+
+    .release-links {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #111111;
+      padding-top: 8px;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .release-links span {
+      margin: 0 6px;
+      color: #cccccc;
+      font-weight: 400;
+    }
+
+    .release-platforms {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #777777;
+    }
+
+    .release-platforms a:hover {
+      color: #0a0a0a;
+      opacity: 1;
+    }
+
+    /* WATERMARK & CTA BUTTON */
+    .music-footer {
+      position: relative;
+      margin-top: 65px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 110px;
+    }
+
+    .watermark {
+      position: absolute;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(5rem, 15vw, 11rem);
+      font-weight: 700;
+      color: #f0f0f0;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      user-select: none;
+      z-index: 1;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      position: relative;
+      z-index: 2;
+      background-color: #0a0a0a;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #292929;
+      opacity: 1;
+    }
+
+    /* 4. VIDEO CAROUSEL BANNER */
+    .video-banner {
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      background-color: #111111;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4%;
+      scroll-margin-top: 60px;
+    }
+
+    .video-banner-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%) contrast(112%);
+      transition: opacity 0.35s ease, transform 0.6s ease;
+      z-index: 0;
+    }
+
+    .video-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .video-caption {
+      position: absolute;
+      left: 5%;
+      bottom: 24px;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .video-caption-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 4px;
+    }
+
+    .video-caption-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .slider-arrow,
+    .play-btn {
+      position: relative;
+      z-index: 2;
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .slider-arrow {
+      font-size: 2rem;
+      padding: 10px;
+      opacity: 0.8;
+    }
+
+    .slider-arrow:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .play-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-btn svg {
+      margin-left: 4px;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    /* 4.5 PRESS & GALLERY STRIP */
+    .photos-section {
+      background-color: #ffffff;
+      padding: 70px 10%;
+      scroll-margin-top: 60px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 12px;
+    }
+
+    .section-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #888888;
+    }
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .photo-tile {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background-color: #111111;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: grayscale(100%) contrast(110%);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .photo-tile:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0%) contrast(104%);
+    }
+
+    /* PHOTO LIGHTBOX MODAL */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 310;
+      padding: 24px;
+    }
+
+    .photo-modal.active {
+      display: flex;
+    }
+
+    .photo-modal-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-modal-inner img {
+      max-width: 85vw;
+      max-height: 85vh;
+      object-fit: contain;
+      display: block;
+      border: 1px solid #222222;
+    }
+
+    .photo-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 1.5rem;
+      padding: 10px 14px;
+      cursor: pointer;
+      z-index: 320;
+    }
+
+    .photo-nav:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .photo-prev {
+      left: 20px;
+    }
+
+    .photo-next {
+      right: 20px;
+    }
+
+    /* COMPACT FOOTER */
+    .site-footer {
+      background-color: #f7f7f7;
+      color: #555555;
+      padding: 28px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .site-footer strong {
+      font-family: 'Oswald', sans-serif;
+      color: #111111;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+    }
+
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    /* 5. STICKY BOTTOM AUDIO PLAYER BAR */
+    .audio-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 75px;
+      background-color: #0a0a0a;
+      color: #ffffff;
+      border-top: 1px solid #222222;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 200;
+    }
+
+    .track-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 200px;
+    }
+
+    .track-info img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(115%);
+    }
+
+    .track-details h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .track-details p {
+      font-size: 0.7rem;
+      color: #888888;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0.85;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      opacity: 1;
+    }
+
+    .ctrl-play {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      opacity: 1;
+    }
+
+    .ctrl-play:hover {
+      transform: scale(1.06);
+    }
+
+    .progress-container {
+      flex: 1;
+      max-width: 500px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+      color: #888888;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 4px;
+      background-color: #333333;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #ffffff;
+      transition: width 0.08s linear;
+    }
+
+    /* 6. ON-PAGE VIDEO MODAL POPUP */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .video-modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      aspect-ratio: 16 / 9;
+      background: #080808;
+      border: 1px solid #222222;
+      overflow: hidden;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+    }
+
+    .modal-close:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .modal-content iframe,
+    .modal-content video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+      background: #000000;
+      object-fit: contain;
+    }
+
+    .visual-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+    }
+
+    .visual-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.55) 100%);
+      z-index: 1;
+    }
+
+    #visualCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .visual-hud {
+      position: relative;
+      z-index: 3;
+      padding: 24px 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .visual-hud h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .visual-hud p {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #cccccc;
+      margin-bottom: 4px;
+    }
+
+    .visual-toggle-btn {
+      background: #ffffff;
+      color: #0a0a0a;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE ADJUSTMENTS */
+    @media (max-width: 768px) {
+
+      .nav-socials,
+      .progress-container {
+        display: none;
+      }
+
+      .nav-left {
+        width: 100%;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 40px 6%;
+        height: 62vh;
+      }
+
+      .music-section {
+        padding: 50px 6% 70px;
+      }
+
+      .track-info {
+        min-width: 0;
+      }
+
+      .photos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 1. NAVIGATION -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="logo">XPONENT</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#music">Music</a>
+        <a href="#videos">Videos</a>
+        <a href="#photos">Photos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="nav-socials" id="navSocials">
+      <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-social="spotify" target="_blank" rel="noopener noreferrer" aria-label="Spotify">SP</a>
+      <a href="https://music.apple.com/us/artist/xponent/1624481952" data-social="appleMusic" target="_blank" rel="noopener noreferrer" aria-label="Apple Music">AM</a>
+      <a href="https://www.youtube.com/channel/UCl7XnADR6fm_rkWL6eZmIiQ" data-social="youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+      <a href="https://soundcloud.com/xponent-758556235" data-social="soundcloud" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud">SC</a>
+      <a href="https://www.instagram.com/ther3al_xponent/" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+      <a href="https://www.facebook.com/ther3alxponent" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+      <a href="https://x.com/ther3al_xponent" data-social="x" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO BANNER -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-meta">
+        <span>XPONENT • NEW SINGLE</span>
+        <span>OUT NOW</span>
+      </div>
+      <h1 class="hero-title">MIND YOUR BUSINESS</h1>
+      <div class="hero-actions">
+        <a href="#music" class="stream-action" data-track="0" id="heroStreamBtn">Stream</a><span>|</span>
+        <a href="assets/audio/downloads/mind-your-business.mp3" download="Xponent-Mind-Your-Business.mp3">Download</a><span>|</span>
+        <a href="#videos" id="heroWatchBtn">Watch Visual</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MUSIC RELEASES GRID -->
+  <section id="music" class="music-section">
+    <!-- Visitor Platform Selection -->
+    <div class="platform-bar" role="group" aria-label="Select preferred streaming platform">
+      <span class="platform-label">Listen On:</span>
+      <button type="button" class="platform-pill active" data-platform="web">Web Player</button>
+      <button type="button" class="platform-pill" data-platform="spotify">Spotify</button>
+      <button type="button" class="platform-pill" data-platform="appleMusic">Apple Music</button>
+      <button type="button" class="platform-pill" data-platform="youtube">YouTube</button>
+      <button type="button" class="platform-pill" data-platform="soundcloud">SoundCloud</button>
+    </div>
+
+    <div class="releases-grid">
+
+      <!-- Card 1 -->
+      <article class="release-card" data-card="0">
+        <div class="cover-wrapper play-trigger" data-track="0">
+          <span class="badge">Single</span>
+          <img src="assets/images/covers/mind-your-business.jpg" alt="Mind Your Business Cover">
+          <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
+        </div>
+        <h2 class="release-title">MIND YOUR BUSINESS</h2>
+        <p class="release-artist">Xponent</p>
+        <div class="release-links">
+          <a href="#" class="stream-action" data-track="0">Stream</a><span>|</span>
+          <a href="assets/audio/downloads/mind-your-business.mp3" download="Xponent-Mind-Your-Business.mp3">Download</a>
+        </div>
+        <div class="release-platforms" data-track-platforms="0">
+          <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://music.apple.com/us/artist/xponent/1624481952" data-platform-link="appleMusic" target="_blank" rel="noopener noreferrer">Apple Music</a>
+          <a href="https://www.youtube.com/channel/UCl7XnADR6fm_rkWL6eZmIiQ" data-platform-link="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://soundcloud.com/xponent-758556235" data-platform-link="soundcloud" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="release-card" data-card="1">
+        <div class="cover-wrapper play-trigger" data-track="1">
+          <span class="badge">Single</span>
+          <img src="assets/images/covers/what-you-need.jpg" alt="What You Need Cover">
+          <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
+        </div>
+        <h2 class="release-title">WHAT YOU NEED</h2>
+        <p class="release-artist">Xponent feat. Maby</p>
+        <div class="release-links">
+          <a href="#" class="stream-action" data-track="1">Stream</a><span>|</span>
+          <a href="assets/audio/downloads/xponent-ft-maby-what-you-need.mp3" download="Xponent-ft-Maby-What-You-Need.mp3">Download</a>
+        </div>
+        <div class="release-platforms" data-track-platforms="1">
+          <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank" rel="noopener noreferrer">Spotify</a>
+          <a href="https://music.apple.com/us/artist/xponent/1624481952" data-platform-link="appleMusic" target="_blank" rel="noopener noreferrer">Apple Music</a>
+          <a href="https://www.youtube.com/channel/UCl7XnADR6fm_rkWL6eZmIiQ" data-platform-link="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://soundcloud.com/xponent-758556235" data-platform-link="soundcloud" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Watermark & CTA -->
+    <div class="music-footer">
+      <div class="watermark" aria-hidden="true">MUSIC</div>
+      <button type="button" class="btn-primary" id="playCatalogBtn">STREAM FULL CATALOG</button>
+    </div>
+  </section>
+
+  <!-- 4. FEATURED VIDEO SLIDER -->
+  <section id="videos" class="video-banner">
+    <div class="video-banner-bg" id="videoBannerBg"></div>
+
+    <button class="slider-arrow" id="prevVideo" aria-label="Previous Video">&#10094;</button>
+
+    <button class="play-btn" id="openVideoModal" aria-label="Play Featured Video">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+        <polygon points="5,3 19,12 5,21"></polygon>
+      </svg>
+    </button>
+
+    <button class="slider-arrow" id="nextVideo" aria-label="Next Video">&#10095;</button>
+
+    <div class="video-caption">
+      <div class="video-caption-label" id="videoCaptionIndex">01 / 02 • OFFICIAL VISUAL</div>
+      <div class="video-caption-title" id="videoCaptionTitle">XPONENT — VISUAL SESSION</div>
+    </div>
+  </section>
+
+  <!-- 4.5 PRESS & GALLERY -->
+  <section id="photos" class="photos-section">
+    <div class="section-header">
+      <h2 class="section-heading">PRESS &amp; VISUALS</h2>
+      <span class="section-sub">XPONENT ARCHIVE</span>
+    </div>
+    <div class="photos-grid" id="photosGrid">
+      <div class="photo-tile" data-photo="0">
+        <img src="assets/images/hero/xponent-hero.jpg" alt="Xponent Full Body Hallway Portrait" loading="lazy">
+      </div>
+      <div class="photo-tile" data-photo="1">
+        <img src="assets/images/covers/mind-your-business.jpg" alt="Xponent Monochrome Side Closeup" loading="lazy">
+      </div>
+      <div class="photo-tile" data-photo="2">
+        <img src="assets/images/covers/what-you-need.jpg" alt="Xponent Red Hoodie Closeup" loading="lazy">
+      </div>
+      <div class="photo-tile" data-photo="3">
+        <img src="assets/images/gallery/railing-shades.jpg" alt="Xponent Glass Railing Portrait" loading="lazy">
+      </div>
+      <div class="photo-tile" data-photo="4">
+        <img src="assets/images/gallery/staircase-profile.jpg" alt="Xponent Staircase Profile" loading="lazy">
+      </div>
+      <div class="photo-tile" data-photo="5">
+        <img src="assets/images/gallery/artistic-work-back.jpg" alt="Xponent Artistic Work Jacket Portrait" loading="lazy">
+      </div>
+      <div class="photo-tile" data-photo="6">
+        <img src="assets/images/thumbnails/dock-skyline.jpg" alt="Xponent Waterfront Skyline Shot" loading="lazy">
+      </div>
+      <div class="photo-tile" data-photo="7">
+        <img src="assets/images/thumbnails/transit-station.jpg" alt="Xponent Urban Transit Portrait" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <button class="modal-close" id="closePhotoModal">&times; CLOSE</button>
+    <button class="photo-nav photo-prev" id="prevPhoto" aria-label="Previous Photo">&#10094;</button>
+    <div class="photo-modal-inner">
+      <img id="photoModalImg" src="" alt="Xponent Full Resolution Photo">
+    </div>
+    <button class="photo-nav photo-next" id="nextPhoto" aria-label="Next Photo">&#10095;</button>
+  </div>
+
+  <!-- COMPACT CONTACT FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div><strong>XPONENT</strong> &nbsp;•&nbsp; Official Artist Portal</div>
+    <div class="footer-socials" aria-label="Official artist links">
+      <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-social="spotify" target="_blank" rel="noopener noreferrer">Spotify</a>
+      <a href="https://music.apple.com/us/artist/xponent/1624481952" data-social="appleMusic" target="_blank" rel="noopener noreferrer">Apple Music</a>
+      <a href="https://www.youtube.com/channel/UCl7XnADR6fm_rkWL6eZmIiQ" data-social="youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://soundcloud.com/xponent-758556235" data-social="soundcloud" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+      <a href="https://www.instagram.com/ther3al_xponent/" data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/ther3alxponent" data-social="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://x.com/ther3al_xponent" data-social="x" target="_blank" rel="noopener noreferrer">X</a>
+    </div>
+    <div>Booking &amp; Press: <a href="mailto:booking@xponentmusic.com">booking@xponentmusic.com</a></div>
+    <div>&copy; 2026 XPONENT</div>
+  </footer>
+
+  <!-- 5. STICKY AUDIO PLAYER BAR -->
+  <div class="audio-bar" role="region" aria-label="Audio Player">
+    <div class="track-info">
+      <img id="playerCover" src="assets/images/covers/mind-your-business.jpg" alt="Active Release Cover">
+      <div class="track-details">
+        <h4 id="playerTitle">MIND YOUR BUSINESS</h4>
+        <p id="playerArtist">Xponent</p>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <button class="ctrl-btn" id="prevTrack" aria-label="Previous Track">&#9664;&#9664;</button>
+      <button class="ctrl-btn ctrl-play" id="playPauseBtn" aria-label="Play or Pause">&#9654;</button>
+      <button class="ctrl-btn" id="nextTrack" aria-label="Next Track">&#9654;&#9654;</button>
+    </div>
+
+    <div class="progress-container">
+      <span id="currentTime">0:00</span>
+      <div class="progress-bar" id="progressBar" role="slider" aria-label="Seek audio">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="durationTime">0:00</span>
+    </div>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="audioEngine" preload="metadata"></audio>
+  </div>
+
+  <!-- 6. VIDEO MODAL POPUP -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Featured Video Player">
+    <div class="modal-content">
+      <button class="modal-close" id="closeVideoModal">&times; CLOSE</button>
+      <video id="localVideoPlayer" controls playsinline preload="metadata"></video>
+      <iframe id="videoFrame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <div class="visual-stage" id="visualStage">
+        <canvas id="visualCanvas"></canvas>
+        <div class="visual-hud">
+          <div>
+            <p id="modalVideoTag">XPONENT VISUAL SESSION</p>
+            <h3 id="modalVideoTitle">XPONENT — VISUAL SESSION</h3>
+          </div>
+          <button type="button" class="visual-toggle-btn" id="visualPlayToggle">PAUSE SESSION</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT FOR AUDIO PLAYER & VIDEO MODAL -->
+  <script>
+    /* =====================================================================
+       CENTRAL ADJUSTABLE SITE CONFIG
+       Edit artistLinks or per-track links here to update links site-wide.
+       Leave any per-track link blank ("") to inherit from artistLinks.
+       ===================================================================== */
+    const SITE_CONFIG = {
+      artistLinks: {
+        spotify: "https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS",
+        appleMusic: "https://music.apple.com/us/artist/xponent/1624481952",
+        youtube: "https://www.youtube.com/channel/UCl7XnADR6fm_rkWL6eZmIiQ",
+        soundcloud: "https://soundcloud.com/xponent-758556235",
+        instagram: "https://www.instagram.com/ther3al_xponent/",
+        facebook: "https://www.facebook.com/ther3alxponent",
+        x: "https://x.com/ther3al_xponent"
+      },
+      platformLabels: {
+        web: "Web Player",
+        spotify: "Spotify",
+        appleMusic: "Apple Music",
+        youtube: "YouTube",
+        soundcloud: "SoundCloud"
+      },
+      tracks: [
+        {
+          title: "MIND YOUR BUSINESS",
+          artist: "Xponent",
+          cover: "assets/images/covers/mind-your-business.jpg",
+          src: "assets/audio/stream/mind-your-business.mp3",
+          links: {
+            spotify: "",
+            appleMusic: "",
+            youtube: "",
+            soundcloud: ""
+          }
+        },
+        {
+          title: "WHAT YOU NEED",
+          artist: "Xponent feat. Maby",
+          cover: "assets/images/covers/what-you-need.jpg",
+          src: "assets/audio/stream/xponent-ft-maby-what-you-need.mp3",
+          links: {
+            spotify: "",
+            appleMusic: "",
+            youtube: "",
+            soundcloud: ""
+          }
+        }
+      ]
+    };
+
+    const tracks = SITE_CONFIG.tracks;
+    let selectedPlatform = localStorage.getItem('xponent_preferred_platform') || 'web';
+    if (!SITE_CONFIG.platformLabels[selectedPlatform]) selectedPlatform = 'web';
+
+    function resolvePlatformUrl(platform, trackIndex = null) {
+      if (trackIndex !== null && tracks[trackIndex]?.links?.[platform]) {
+        return tracks[trackIndex].links[platform];
+      }
+      return SITE_CONFIG.artistLinks[platform] || "";
+    }
+
+    function applyConfigurableLinks() {
+      document.querySelectorAll('a[data-social]').forEach(link => {
+        const key = link.getAttribute('data-social');
+        const url = SITE_CONFIG.artistLinks[key];
+        if (url) {
+          link.href = url;
+          link.style.display = '';
+        } else {
+          link.style.display = 'none';
+        }
+      });
+
+      document.querySelectorAll('[data-track-platforms]').forEach(group => {
+        const idx = parseInt(group.getAttribute('data-track-platforms'), 10);
+        group.querySelectorAll('a[data-platform-link]').forEach(link => {
+          const platform = link.getAttribute('data-platform-link');
+          const url = resolvePlatformUrl(platform, idx);
+          if (url) {
+            link.href = url;
+            link.style.display = '';
+          } else {
+            link.style.display = 'none';
+          }
+        });
+      });
+    }
+
+    let trackIndex = 0;
+    const audio = document.getElementById('audioEngine');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevTrackBtn = document.getElementById('prevTrack');
+    const nextTrackBtn = document.getElementById('nextTrack');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerArtist = document.getElementById('playerArtist');
+    const playerCover = document.getElementById('playerCover');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationTimeEl = document.getElementById('durationTime');
+    const playCatalogBtn = document.getElementById('playCatalogBtn');
+    const releaseCards = document.querySelectorAll('.release-card');
+
+    function syncCardState() {
+      const playing = !audio.paused;
+      releaseCards.forEach((card, idx) => {
+        const isCurrent = idx === trackIndex && playing;
+        card.classList.toggle('is-playing', isCurrent);
+        const icon = card.querySelector('.cover-play-overlay');
+        if (icon) {
+          icon.innerHTML = isCurrent ? '&#10074;&#10074;' : '&#9654;';
+        }
+      });
+    }
+
+    function loadTrack(index) {
+      trackIndex = index;
+      const track = tracks[trackIndex];
+      playerTitle.textContent = track.title;
+      playerArtist.textContent = track.artist;
+      playerCover.src = track.cover;
+      audio.src = track.src;
+      progressFill.style.width = '0%';
+      currentTimeEl.textContent = '0:00';
+      durationTimeEl.textContent = '0:00';
+      syncCardState();
+    }
+
+    function playTrack(keepModalOpen = false) {
+      if (!keepModalOpen) {
+        closeModal();
+      }
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => { });
+      }
+      playPauseBtn.innerHTML = "&#10074;&#10074;";
+      syncCardState();
+    }
+
+    function pauseTrack() {
+      audio.pause();
+      playPauseBtn.innerHTML = "&#9654;";
+      syncCardState();
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        playTrack();
+      } else {
+        pauseTrack();
+      }
+    });
+
+    prevTrackBtn.addEventListener('click', () => {
+      trackIndex = (trackIndex - 1 + tracks.length) % tracks.length;
+      loadTrack(trackIndex);
+      playTrack();
+    });
+
+    nextTrackBtn.addEventListener('click', () => {
+      trackIndex = (trackIndex + 1) % tracks.length;
+      loadTrack(trackIndex);
+      playTrack();
+    });
+
+    playCatalogBtn.addEventListener('click', () => {
+      if (selectedPlatform !== 'web') {
+        const url = resolvePlatformUrl(selectedPlatform);
+        if (url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+          return;
+        }
+      }
+      loadTrack(0);
+      playTrack();
+    });
+
+    function triggerStreamSelection(selectedIndex) {
+      if (selectedPlatform !== 'web') {
+        const url = resolvePlatformUrl(selectedPlatform, selectedIndex);
+        if (url) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+          return;
+        }
+      }
+      if (selectedIndex === trackIndex && !audio.paused) {
+        pauseTrack();
+      } else {
+        if (selectedIndex !== trackIndex) {
+          loadTrack(selectedIndex);
+        }
+        playTrack();
+      }
+    }
+
+    // Cover art always plays/toggles the on-site preview player
+    document.querySelectorAll('.play-trigger').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const selectedIndex = parseInt(el.getAttribute('data-track'), 10);
+        if (selectedIndex === trackIndex && !audio.paused) {
+          pauseTrack();
+        } else {
+          if (selectedIndex !== trackIndex) {
+            loadTrack(selectedIndex);
+          }
+          playTrack();
+        }
+      });
+    });
+
+    // "Stream" links adapt to the visitor's selected platform
+    document.querySelectorAll('.stream-action').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const selectedIndex = parseInt(el.getAttribute('data-track'), 10);
+        triggerStreamSelection(selectedIndex);
+      });
+    });
+
+    function setPlatformSelection(platform) {
+      selectedPlatform = platform;
+      try {
+        localStorage.setItem('xponent_preferred_platform', platform);
+      } catch (_) {}
+
+      document.querySelectorAll('.platform-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-platform') === platform);
+      });
+
+      const label = SITE_CONFIG.platformLabels[platform] || 'Web Player';
+      playCatalogBtn.textContent = platform === 'web'
+        ? 'STREAM FULL CATALOG'
+        : `OPEN ON ${label.toUpperCase()}`;
+
+      document.querySelectorAll('.stream-action').forEach(el => {
+        const idx = parseInt(el.getAttribute('data-track'), 10);
+        if (platform === 'web') {
+          el.textContent = 'Stream';
+          el.removeAttribute('target');
+        } else {
+          el.textContent = `Stream on ${label}`;
+          const url = resolvePlatformUrl(platform, idx);
+          if (url) el.href = url;
+        }
+      });
+    }
+
+    document.querySelectorAll('.platform-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setPlatformSelection(btn.getAttribute('data-platform'));
+      });
+    });
+
+    applyConfigurableLinks();
+    setPlatformSelection(selectedPlatform);
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const minutes = Math.floor(sec / 60);
+      const seconds = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      const percent = (audio.currentTime / audio.duration) * 100;
+      progressFill.style.width = `${percent}%`;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationTimeEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', () => {
+      nextTrackBtn.click();
+    });
+
+    progressBar.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    // Load initial track without autoplaying
+    loadTrack(0);
+
+
+    /* --- VIDEO SLIDER & ON-PAGE VISUAL MODAL --- */
+    /* Supports local .mp4 via videoSrc, YouTube/Vimeo via embedUrl, or built-in audio visualizer */
+    const videos = [
+      {
+        bg: "assets/images/thumbnails/dock-skyline.jpg",
+        bgPos: "center 58%",
+        label: "01 / 02 • OFFICIAL VISUAL",
+        title: "XPONENT — VISUAL SESSION",
+        trackIdx: 0,
+        videoSrc: "assets/videos/xponent-session.mp4",
+        embedUrl: ""
+      },
+      {
+        bg: "assets/images/thumbnails/transit-station.jpg",
+        bgPos: "center 35%",
+        label: "02 / 02 • AUDIO VISUALIZER",
+        title: "WHAT YOU NEED — FT. MABY",
+        trackIdx: 1,
+        videoSrc: "",
+        embedUrl: ""
+      }
+    ];
+
+    let videoIndex = 0;
+    let visualAnimId = null;
+    const bannerBg = document.getElementById('videoBannerBg');
+    const videoCaptionIndex = document.getElementById('videoCaptionIndex');
+    const videoCaptionTitle = document.getElementById('videoCaptionTitle');
+    const prevVideoBtn = document.getElementById('prevVideo');
+    const nextVideoBtn = document.getElementById('nextVideo');
+    const openVideoModalBtn = document.getElementById('openVideoModal');
+    const heroWatchBtn = document.getElementById('heroWatchBtn');
+    const videoModal = document.getElementById('videoModal');
+    const closeVideoModalBtn = document.getElementById('closeVideoModal');
+    const localVideoPlayer = document.getElementById('localVideoPlayer');
+    const videoFrame = document.getElementById('videoFrame');
+    const visualStage = document.getElementById('visualStage');
+    const modalVideoTag = document.getElementById('modalVideoTag');
+    const modalVideoTitle = document.getElementById('modalVideoTitle');
+    const visualPlayToggle = document.getElementById('visualPlayToggle');
+    const visualCanvas = document.getElementById('visualCanvas');
+    const vctx = visualCanvas.getContext('2d');
+
+    function updateSlide() {
+      const current = videos[videoIndex];
+      bannerBg.style.backgroundImage = `url('${current.bg}')`;
+      bannerBg.style.backgroundPosition = current.bgPos || 'center';
+      videoCaptionIndex.textContent = current.label;
+      videoCaptionTitle.textContent = current.title;
+    }
+
+    function drawVisualFrame(timestamp) {
+      const width = visualCanvas.width = visualStage.clientWidth;
+      const height = visualCanvas.height = visualStage.clientHeight;
+      vctx.clearRect(0, 0, width, height);
+
+      const bars = 48;
+      const barW = Math.max(4, (width * 0.72) / bars);
+      const startX = (width - bars * barW) / 2;
+      const baseY = height * 0.56;
+      const t = timestamp * 0.004;
+      const active = !audio.paused;
+
+      for (let i = 0; i < bars; i++) {
+        const wave = Math.abs(Math.sin(t + i * 0.37) * Math.cos(t * 0.6 - i * 0.19));
+        const h = active ? (14 + wave * 110) : 8;
+        vctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        vctx.fillRect(startX + i * barW, baseY - h / 2, Math.max(2, barW - 4), h);
+      }
+
+      visualAnimId = requestAnimationFrame(drawVisualFrame);
+    }
+
+    function openVideoSession() {
+      const current = videos[videoIndex];
+      if (current.videoSrc) {
+        pauseTrack();
+        visualStage.style.display = 'none';
+        videoFrame.style.display = 'none';
+        videoFrame.src = '';
+        localVideoPlayer.style.display = 'block';
+        localVideoPlayer.poster = current.bg;
+        localVideoPlayer.src = current.videoSrc;
+        const vidPromise = localVideoPlayer.play();
+        if (vidPromise && typeof vidPromise.catch === 'function') {
+          vidPromise.catch(() => {});
+        }
+      } else if (current.embedUrl) {
+        pauseTrack();
+        visualStage.style.display = 'none';
+        localVideoPlayer.style.display = 'none';
+        localVideoPlayer.pause();
+        videoFrame.style.display = 'block';
+        videoFrame.src = current.embedUrl;
+      } else {
+        localVideoPlayer.style.display = 'none';
+        localVideoPlayer.pause();
+        videoFrame.style.display = 'none';
+        videoFrame.src = '';
+        visualStage.style.display = 'flex';
+        visualStage.style.backgroundImage = `url('${current.bg}')`;
+        visualStage.style.backgroundPosition = current.bgPos || 'center';
+        modalVideoTag.textContent = `XPONENT • ${current.label}`;
+        modalVideoTitle.textContent = current.title;
+        loadTrack(current.trackIdx);
+        playTrack(true);
+        visualPlayToggle.textContent = 'PAUSE SESSION';
+        if (visualAnimId) cancelAnimationFrame(visualAnimId);
+        visualAnimId = requestAnimationFrame(drawVisualFrame);
+      }
+      videoModal.classList.add('active');
+    }
+
+    function closeModal() {
+      if (!videoModal.classList.contains('active')) return;
+      videoModal.classList.remove('active');
+      localVideoPlayer.pause();
+      localVideoPlayer.removeAttribute('src');
+      localVideoPlayer.load();
+      videoFrame.src = "";
+      if (visualAnimId) {
+        cancelAnimationFrame(visualAnimId);
+        visualAnimId = null;
+      }
+      pauseTrack();
+    }
+
+    prevVideoBtn.addEventListener('click', () => {
+      videoIndex = (videoIndex - 1 + videos.length) % videos.length;
+      updateSlide();
+    });
+
+    nextVideoBtn.addEventListener('click', () => {
+      videoIndex = (videoIndex + 1) % videos.length;
+      updateSlide();
+    });
+
+    openVideoModalBtn.addEventListener('click', openVideoSession);
+
+    heroWatchBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      videoIndex = 0;
+      updateSlide();
+      openVideoSession();
+    });
+
+    visualPlayToggle.addEventListener('click', () => {
+      if (audio.paused) {
+        playTrack(true);
+        visualPlayToggle.textContent = 'PAUSE SESSION';
+      } else {
+        pauseTrack();
+        visualPlayToggle.textContent = 'RESUME SESSION';
+      }
+    });
+
+    closeVideoModalBtn.addEventListener('click', closeModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closePhotoLightbox();
+      } else if (photoModal.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+        if (e.key === 'ArrowRight') showPhoto(photoIndex + 1);
+      }
+    });
+
+    /* --- PHOTO LIGHTBOX --- */
+    const photoTiles = Array.from(document.querySelectorAll('#photosGrid .photo-tile img'));
+    const photoModal = document.getElementById('photoModal');
+    const photoModalImg = document.getElementById('photoModalImg');
+    const closePhotoModalBtn = document.getElementById('closePhotoModal');
+    const prevPhotoBtn = document.getElementById('prevPhoto');
+    const nextPhotoBtn = document.getElementById('nextPhoto');
+    let photoIndex = 0;
+
+    function showPhoto(index) {
+      photoIndex = (index + photoTiles.length) % photoTiles.length;
+      photoModalImg.src = photoTiles[photoIndex].src;
+      photoModalImg.alt = photoTiles[photoIndex].alt;
+    }
+
+    function openPhotoLightbox(index) {
+      showPhoto(index);
+      photoModal.classList.add('active');
+    }
+
+    function closePhotoLightbox() {
+      photoModal.classList.remove('active');
+    }
+
+    document.querySelectorAll('#photosGrid .photo-tile').forEach((tile, idx) => {
+      tile.addEventListener('click', () => openPhotoLightbox(idx));
+    });
+
+    prevPhotoBtn.addEventListener('click', () => showPhoto(photoIndex - 1));
+    nextPhotoBtn.addEventListener('click', () => showPhoto(photoIndex + 1));
+    closePhotoModalBtn.addEventListener('click', closePhotoLightbox);
+    photoModal.addEventListener('click', (e) => {
+      if (e.target === photoModal) closePhotoLightbox();
+    });
+
+    updateSlide();
+  </script>
+
+</body>
+
+</html>
