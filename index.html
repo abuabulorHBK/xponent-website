@@ -80,6 +80,31 @@
       text-transform: uppercase;
     }
 
+    .nav-links a {
+      opacity: 0.65;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a.active {
+      border-bottom-color: #ffffff;
+    }
+
+    /* SEPARATE PAGE VIEWS */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
     .nav-socials {
       display: flex;
       gap: 15px;
@@ -92,7 +117,7 @@
     .hero {
       position: relative;
       height: 75vh;
-      min-height: 500px;
+      min-height: calc(100vh - 135px);
       background:
         linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.25) 100%),
         linear-gradient(to right, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.1) 60%),
@@ -102,6 +127,10 @@
       align-items: flex-end;
       padding: 60px 10%;
       color: #ffffff;
+    }
+
+    .hero.page-view.active {
+      display: flex;
     }
 
     .hero-content {
@@ -351,102 +380,112 @@
       opacity: 1;
     }
 
-    /* 4. VIDEO CAROUSEL BANNER */
-    .video-banner {
+    /* 4. VIDEO COLLAGE PAGE */
+    .videos-section {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      padding: 70px 10% 90px;
+      min-height: calc(100vh - 135px);
+    }
+
+    .videos-section .section-header {
+      border-bottom-color: #222222;
+    }
+
+    .video-collage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .video-card {
       position: relative;
-      height: 60vh;
-      min-height: 400px;
+      aspect-ratio: 16 / 10;
       background-color: #111111;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 4%;
-      scroll-margin-top: 60px;
+      cursor: pointer;
+      border: 1px solid #222222;
+      padding: 0;
+      text-align: left;
+      color: #ffffff;
+      display: block;
+      width: 100%;
     }
 
-    .video-banner-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
+    .video-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
       filter: grayscale(100%) contrast(112%);
-      transition: opacity 0.35s ease, transform 0.6s ease;
-      z-index: 0;
+      transition: transform 0.4s ease, filter 0.4s ease;
     }
 
-    .video-banner::before {
+    .video-card::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.4);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.35) 100%);
       z-index: 1;
     }
 
-    .video-caption {
+    .video-play-circle {
       position: absolute;
-      left: 5%;
-      bottom: 24px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       z-index: 2;
-      color: #ffffff;
+      transition: transform 0.25s ease, background-color 0.25s ease;
     }
 
-    .video-caption-label {
+    .video-play-circle svg {
+      margin-left: 4px;
+    }
+
+    .video-card-info {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 2;
+    }
+
+    .video-card-label {
       font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      opacity: 0.75;
+      opacity: 0.78;
       margin-bottom: 4px;
     }
 
-    .video-caption-title {
+    .video-card-title {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.55rem;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
 
-    .slider-arrow,
-    .play-btn {
-      position: relative;
-      z-index: 2;
-      background: none;
-      border: none;
-      color: #ffffff;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    @media (hover: hover) and (pointer: fine) {
+      .video-card:hover img {
+        transform: scale(1.04);
+        filter: grayscale(0%) contrast(105%);
+      }
 
-    .slider-arrow {
-      font-size: 2rem;
-      padding: 10px;
-      opacity: 0.8;
-    }
-
-    .slider-arrow:hover {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-
-    .play-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .play-btn svg {
-      margin-left: 4px;
-    }
-
-    .play-btn:hover {
-      transform: scale(1.1);
-      background: rgba(0, 0, 0, 0.72);
+      .video-card:hover .video-play-circle {
+        transform: translate(-50%, -50%) scale(1.1);
+        background: rgba(0, 0, 0, 0.78);
+      }
     }
 
     /* 4.5 PRESS & GALLERY STRIP */
@@ -568,20 +607,25 @@
       right: 20px;
     }
 
-    /* COMPACT FOOTER */
+    /* COMPACT FOOTER / CONTACT PAGE */
     .site-footer {
       background-color: #f7f7f7;
       color: #555555;
-      padding: 28px 10%;
+      padding: 60px 10%;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
       font-size: 0.72rem;
       letter-spacing: 1px;
       text-transform: uppercase;
       border-top: 1px solid #eeeeee;
+      min-height: calc(100vh - 135px);
+    }
+
+    .site-footer.page-view.active {
+      display: flex;
     }
 
     .site-footer strong {
@@ -839,16 +883,31 @@
       .nav-left {
         width: 100%;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 0.64rem;
+        letter-spacing: 1px;
       }
 
       .hero {
         padding: 40px 6%;
-        height: 62vh;
+        height: auto;
+        min-height: calc(100vh - 135px);
       }
 
-      .music-section {
-        padding: 50px 6% 70px;
+      .music-section,
+      .videos-section,
+      .photos-section,
+      .site-footer {
+        padding: 40px 6% 70px;
+      }
+
+      .video-collage {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
 
       .track-info {
@@ -868,12 +927,13 @@
   <!-- 1. NAVIGATION -->
   <header class="navbar">
     <div class="nav-left">
-      <a href="#" class="logo">XPONENT</a>
+      <a href="#home" class="logo" data-page-link="home">XPONENT</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#music">Music</a>
-        <a href="#videos">Videos</a>
-        <a href="#photos">Photos</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-page-link="home" class="active">Home</a>
+        <a href="#music" data-page-link="music">Music</a>
+        <a href="#videos" data-page-link="videos">Videos</a>
+        <a href="#photos" data-page-link="photos">Photos</a>
+        <a href="#contact" data-page-link="contact">Contact</a>
       </nav>
     </div>
     <div class="nav-socials" id="navSocials">
@@ -894,25 +954,25 @@
     </div>
   </header>
 
-  <!-- 2. HERO BANNER -->
-  <section class="hero">
+  <!-- 2. HERO BANNER (HOME PAGE) -->
+  <section id="home" class="hero page-view active" data-page="home">
     <div class="hero-content">
       <div class="hero-meta">
-        <span>XPONENT • NEW SINGLE</span>
+        <span>XPONENT • MAIN FEATURE</span>
         <span>OUT NOW</span>
       </div>
-      <h1 class="hero-title">MIND YOUR BUSINESS</h1>
+      <h1 class="hero-title">BILA WASI (MASTERED)</h1>
       <div class="hero-actions">
         <a href="#music" class="stream-action" data-track="0" id="heroStreamBtn">Stream</a><span>|</span>
-        <a href="assets/audio/stream/mind-your-business.mp3"
-          download="Xponent-Mind-Your-Business.mp3">Download</a><span>|</span>
+        <a href="assets/audio/stream/Bila%20Wasi%20(Mastered).mp3.mpeg"
+          download="Xponent-Bila-Wasi-Mastered.mp3">Download</a><span>|</span>
         <a href="#videos" id="heroWatchBtn">Watch Visual</a>
       </div>
     </div>
   </section>
 
-  <!-- 3. MUSIC RELEASES GRID -->
-  <section id="music" class="music-section">
+  <!-- 3. MUSIC RELEASES GRID (MUSIC PAGE) -->
+  <section id="music" class="music-section page-view" data-page="music">
     <!-- Visitor Platform Selection -->
     <div class="platform-bar" role="group" aria-label="Select preferred streaming platform">
       <span class="platform-label">Listen On:</span>
@@ -925,18 +985,18 @@
 
     <div class="releases-grid">
 
-      <!-- Card 1 -->
+      <!-- Card 0 (Main Feature) -->
       <article class="release-card" data-card="0">
         <div class="cover-wrapper play-trigger" data-track="0">
-          <span class="badge">Single</span>
-          <img src="assets/images/covers/mind-your-business.jpg" alt="Mind Your Business Cover">
+          <span class="badge">Featured</span>
+          <img src="assets/images/hero/xponent-hero.jpg" alt="Bila Wasi (Mastered) Cover">
           <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
         </div>
-        <h2 class="release-title">MIND YOUR BUSINESS</h2>
+        <h2 class="release-title">BILA WASI (MASTERED)</h2>
         <p class="release-artist">Xponent</p>
         <div class="release-links">
           <a href="#" class="stream-action" data-track="0">Stream</a><span>|</span>
-          <a href="assets/audio/stream/mind-your-business.mp3" download="Xponent-Mind-Your-Business.mp3">Download</a>
+          <a href="assets/audio/stream/Bila%20Wasi%20(Mastered).mp3.mpeg" download="Xponent-Bila-Wasi-Mastered.mp3">Download</a>
         </div>
         <div class="release-platforms" data-track-platforms="0">
           <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank"
@@ -950,19 +1010,18 @@
         </div>
       </article>
 
-      <!-- Card 2 -->
+      <!-- Card 1 -->
       <article class="release-card" data-card="1">
         <div class="cover-wrapper play-trigger" data-track="1">
           <span class="badge">Single</span>
-          <img src="assets/images/covers/what-you-need.jpg" alt="What You Need Cover">
+          <img src="assets/images/covers/mind-your-business.jpg" alt="Mind Your Business Cover">
           <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
         </div>
-        <h2 class="release-title">WHAT YOU NEED</h2>
-        <p class="release-artist">Xponent feat. Maby</p>
+        <h2 class="release-title">MIND YOUR BUSINESS</h2>
+        <p class="release-artist">Xponent</p>
         <div class="release-links">
           <a href="#" class="stream-action" data-track="1">Stream</a><span>|</span>
-          <a href="assets/audio/downloads/xponent-ft-maby-what-you-need.mp3"
-            download="Xponent-ft-Maby-What-You-Need.mp3">Download</a>
+          <a href="assets/audio/stream/mind-your-business.mp3" download="Xponent-Mind-Your-Business.mp3">Download</a>
         </div>
         <div class="release-platforms" data-track-platforms="1">
           <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank"
@@ -976,18 +1035,19 @@
         </div>
       </article>
 
-      <!-- Card 3 -->
+      <!-- Card 2 -->
       <article class="release-card" data-card="2">
         <div class="cover-wrapper play-trigger" data-track="2">
           <span class="badge">Single</span>
-          <img src="assets/images/covers/close-your-eyes.jpg" alt="Close Your Eyes Cover">
+          <img src="assets/images/covers/what-you-need.jpg" alt="What You Need Cover">
           <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
         </div>
-        <h2 class="release-title">CLOSE YOUR EYES</h2>
-        <p class="release-artist">Xponent</p>
+        <h2 class="release-title">WHAT YOU NEED</h2>
+        <p class="release-artist">Xponent feat. Maby</p>
         <div class="release-links">
           <a href="#" class="stream-action" data-track="2">Stream</a><span>|</span>
-          <a href="assets/audio/stream/close-your-eyes.mp3" download="Xponent-Close-Your-Eyes.mp3">Download</a>
+          <a href="assets/audio/downloads/xponent-ft-maby-what-you-need.mp3"
+            download="Xponent-ft-Maby-What-You-Need.mp3">Download</a>
         </div>
         <div class="release-platforms" data-track-platforms="2">
           <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank"
@@ -1001,18 +1061,18 @@
         </div>
       </article>
 
-      <!-- Card 4 -->
+      <!-- Card 3 -->
       <article class="release-card" data-card="3">
         <div class="cover-wrapper play-trigger" data-track="3">
           <span class="badge">Single</span>
-          <img src="assets/images/covers/ravan.jpg" alt="Ravan Cover">
+          <img src="assets/images/covers/close-your-eyes.jpg" alt="Close Your Eyes Cover">
           <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
         </div>
-        <h2 class="release-title">RAVAN</h2>
+        <h2 class="release-title">CLOSE YOUR EYES</h2>
         <p class="release-artist">Xponent</p>
         <div class="release-links">
           <a href="#" class="stream-action" data-track="3">Stream</a><span>|</span>
-          <a href="assets/audio/downloads/ravan.wav" download="Xponent-Ravan.wav">Download</a>
+          <a href="assets/audio/stream/close-your-eyes.mp3" download="Xponent-Close-Your-Eyes.mp3">Download</a>
         </div>
         <div class="release-platforms" data-track-platforms="3">
           <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank"
@@ -1026,9 +1086,34 @@
         </div>
       </article>
 
-      <!-- Card 5 -->
+      <!-- Card 4 -->
       <article class="release-card" data-card="4">
         <div class="cover-wrapper play-trigger" data-track="4">
+          <span class="badge">Single</span>
+          <img src="assets/images/covers/ravan.jpg" alt="Ravan Cover">
+          <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
+        </div>
+        <h2 class="release-title">RAVAN</h2>
+        <p class="release-artist">Xponent</p>
+        <div class="release-links">
+          <a href="#" class="stream-action" data-track="4">Stream</a><span>|</span>
+          <a href="assets/audio/downloads/ravan.wav" download="Xponent-Ravan.wav">Download</a>
+        </div>
+        <div class="release-platforms" data-track-platforms="4">
+          <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank"
+            rel="noopener noreferrer">Spotify</a>
+          <a href="https://music.apple.com/us/artist/xponent/1624481952" data-platform-link="appleMusic" target="_blank"
+            rel="noopener noreferrer">Apple Music</a>
+          <a href="https://www.youtube.com/channel/UCl7XnADR6fm_rkWL6eZmIiQ" data-platform-link="youtube"
+            target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://soundcloud.com/xponent-758556235" data-platform-link="soundcloud" target="_blank"
+            rel="noopener noreferrer">SoundCloud</a>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="release-card" data-card="5">
+        <div class="cover-wrapper play-trigger" data-track="5">
           <span class="badge">Single</span>
           <img src="assets/images/covers/tariq-glitching.jpg" alt="Tariq Glitching Cover">
           <div class="cover-play-overlay" aria-hidden="true">&#9654;</div>
@@ -1036,10 +1121,10 @@
         <h2 class="release-title">TARIQ GLITCHING</h2>
         <p class="release-artist">Xponent</p>
         <div class="release-links">
-          <a href="#" class="stream-action" data-track="4">Stream</a><span>|</span>
+          <a href="#" class="stream-action" data-track="5">Stream</a><span>|</span>
           <a href="assets/audio/downloads/tariq-glitching.wav" download="Xponent-Tariq-Glitching.wav">Download</a>
         </div>
-        <div class="release-platforms" data-track-platforms="4">
+        <div class="release-platforms" data-track-platforms="5">
           <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-platform-link="spotify" target="_blank"
             rel="noopener noreferrer">Spotify</a>
           <a href="https://music.apple.com/us/artist/xponent/1624481952" data-platform-link="appleMusic" target="_blank"
@@ -1060,28 +1145,43 @@
     </div>
   </section>
 
-  <!-- 4. FEATURED VIDEO SLIDER -->
-  <section id="videos" class="video-banner">
-    <div class="video-banner-bg" id="videoBannerBg"></div>
+  <!-- 4. VIDEO COLLAGE (VIDEOS PAGE) -->
+  <section id="videos" class="videos-section page-view" data-page="videos">
+    <div class="section-header">
+      <h2 class="section-heading">VISUALS</h2>
+      <span class="section-sub">CHOOSE A VIDEO</span>
+    </div>
+    <div class="video-collage">
+      <button type="button" class="video-card" data-video="0" aria-label="Play Bila Wasi Video">
+        <img src="assets/images/thumbnails/dock-skyline.jpg" alt="Bila Wasi Visual" loading="lazy">
+        <div class="video-play-circle" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <polygon points="5,3 19,12 5,21"></polygon>
+          </svg>
+        </div>
+        <div class="video-card-info">
+          <div class="video-card-label">01 / 02 • MAIN VISUAL</div>
+          <div class="video-card-title">BILA WASI</div>
+        </div>
+      </button>
 
-    <button class="slider-arrow" id="prevVideo" aria-label="Previous Video">&#10094;</button>
-
-    <button class="play-btn" id="openVideoModal" aria-label="Play Featured Video">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-        <polygon points="5,3 19,12 5,21"></polygon>
-      </svg>
-    </button>
-
-    <button class="slider-arrow" id="nextVideo" aria-label="Next Video">&#10095;</button>
-
-    <div class="video-caption">
-      <div class="video-caption-label" id="videoCaptionIndex">01 / 02 • OFFICIAL VISUAL</div>
-      <div class="video-caption-title" id="videoCaptionTitle">XPONENT — VISUAL SESSION</div>
+      <button type="button" class="video-card" data-video="1" aria-label="Play 1+1 Video">
+        <img src="assets/images/thumbnails/transit-station.jpg" alt="1+1 Visual" loading="lazy">
+        <div class="video-play-circle" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <polygon points="5,3 19,12 5,21"></polygon>
+          </svg>
+        </div>
+        <div class="video-card-info">
+          <div class="video-card-label">02 / 02 • VISUAL</div>
+          <div class="video-card-title">1+1</div>
+        </div>
+      </button>
     </div>
   </section>
 
-  <!-- 4.5 PRESS & GALLERY -->
-  <section id="photos" class="photos-section">
+  <!-- 4.5 PRESS & GALLERY (PHOTOS PAGE) -->
+  <section id="photos" class="photos-section page-view" data-page="photos">
     <div class="section-header">
       <h2 class="section-heading">PRESS &amp; VISUALS</h2>
       <span class="section-sub">XPONENT ARCHIVE</span>
@@ -1137,8 +1237,8 @@
     <button class="photo-nav photo-next" id="nextPhoto" aria-label="Next Photo">&#10095;</button>
   </div>
 
-  <!-- COMPACT CONTACT FOOTER -->
-  <footer id="contact" class="site-footer">
+  <!-- COMPACT CONTACT FOOTER (CONTACT PAGE) -->
+  <footer id="contact" class="site-footer page-view" data-page="contact">
     <div><strong>XPONENT</strong> &nbsp;•&nbsp; Official Artist Portal</div>
     <div class="footer-socials" aria-label="Official artist links">
       <a href="https://open.spotify.com/artist/1KdaHOJbWaNw5y3VehYGGS" data-social="spotify" target="_blank"
@@ -1162,9 +1262,9 @@
   <!-- 5. STICKY AUDIO PLAYER BAR -->
   <div class="audio-bar" role="region" aria-label="Audio Player">
     <div class="track-info">
-      <img id="playerCover" src="assets/images/covers/mind-your-business.jpg" alt="Active Release Cover">
+      <img id="playerCover" src="assets/images/hero/xponent-hero.jpg" alt="Active Release Cover">
       <div class="track-details">
-        <h4 id="playerTitle">MIND YOUR BUSINESS</h4>
+        <h4 id="playerTitle">BILA WASI (MASTERED)</h4>
         <p id="playerArtist">Xponent</p>
       </div>
     </div>
@@ -1232,6 +1332,18 @@
       },
       tracks: [
         {
+          title: "BILA WASI (MASTERED)",
+          artist: "Xponent",
+          cover: "assets/images/hero/xponent-hero.jpg",
+          src: "assets/audio/stream/Bila%20Wasi%20(Mastered).mp3.mpeg",
+          links: {
+            spotify: "",
+            appleMusic: "",
+            youtube: "",
+            soundcloud: ""
+          }
+        },
+        {
           title: "MIND YOUR BUSINESS",
           artist: "Xponent",
           cover: "assets/images/covers/mind-your-business.jpg",
@@ -1271,7 +1383,7 @@
           title: "RAVAN",
           artist: "Xponent",
           cover: "assets/images/covers/ravan.jpg",
-          src: "assets/audio/stream/ravan.wav",
+          src: "assets/audio/downloads/ravan.wav",
           links: {
             spotify: "",
             appleMusic: "",
@@ -1283,7 +1395,7 @@
           title: "TARIQ GLITCHING",
           artist: "Xponent",
           cover: "assets/images/covers/tariq-glitching.jpg",
-          src: "assets/audio/stream/tariq-glitching.wav",
+          src: "assets/audio/downloads/tariq-glitching.wav",
           links: {
             spotify: "",
             appleMusic: "",
@@ -1333,6 +1445,9 @@
     }
 
     let trackIndex = 0;
+    let currentPage = 'home';
+    let userPaused = false;
+    let pausedByVideosPage = false;
     const audio = document.getElementById('audioEngine');
     const playPauseBtn = document.getElementById('playPauseBtn');
     const prevTrackBtn = document.getElementById('prevTrack');
@@ -1376,25 +1491,41 @@
       if (!keepModalOpen) {
         closeModal();
       }
+      userPaused = false;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => { });
+        playPromise.catch(() => {
+          playPauseBtn.innerHTML = "&#9654;";
+          syncCardState();
+        });
       }
       playPauseBtn.innerHTML = "&#10074;&#10074;";
       syncCardState();
     }
 
-    function pauseTrack() {
+    function pauseTrack(manual = false) {
+      if (manual) {
+        userPaused = true;
+      }
       audio.pause();
       playPauseBtn.innerHTML = "&#9654;";
       syncCardState();
+    }
+
+    function maybePlayBackgroundBilaWasi() {
+      if (currentPage === 'videos' || userPaused || !audio.paused) return;
+      if (videoModal.classList.contains('active')) return;
+      if (trackIndex !== 0 && audio.currentTime === 0) {
+        loadTrack(0);
+      }
+      playTrack(true);
     }
 
     playPauseBtn.addEventListener('click', () => {
       if (audio.paused) {
         playTrack();
       } else {
-        pauseTrack();
+        pauseTrack(true);
       }
     });
 
@@ -1431,7 +1562,7 @@
         }
       }
       if (selectedIndex === trackIndex && !audio.paused) {
-        pauseTrack();
+        pauseTrack(true);
       } else {
         if (selectedIndex !== trackIndex) {
           loadTrack(selectedIndex);
@@ -1446,7 +1577,7 @@
         e.preventDefault();
         const selectedIndex = parseInt(el.getAttribute('data-track'), 10);
         if (selectedIndex === trackIndex && !audio.paused) {
-          pauseTrack();
+          pauseTrack(true);
         } else {
           if (selectedIndex !== trackIndex) {
             loadTrack(selectedIndex);
@@ -1531,41 +1662,91 @@
       audio.currentTime = ratio * audio.duration;
     });
 
-    // Load initial track without autoplaying
+    // Load initial track (Bila Wasi Mastered)
     loadTrack(0);
 
 
-    /* --- VIDEO SLIDER & ON-PAGE VISUAL MODAL --- */
-    /* Supports local .mp4 via videoSrc, YouTube/Vimeo via embedUrl, or built-in audio visualizer */
+    /* --- SEPARATE PAGE VIEW NAVIGATION --- */
+    const VALID_PAGES = ['home', 'music', 'videos', 'photos', 'contact'];
+    const pageViews = document.querySelectorAll('.page-view[data-page]');
+    const pageLinks = document.querySelectorAll('[data-page-link]');
+
+    function showPage(pageName, updateHash = true) {
+      const target = VALID_PAGES.includes(pageName) ? pageName : 'home';
+      const prevPage = currentPage;
+      currentPage = target;
+
+      pageViews.forEach(view => {
+        view.classList.toggle('active', view.getAttribute('data-page') === target);
+      });
+
+      pageLinks.forEach(link => {
+        if (link.classList.contains('logo')) return;
+        link.classList.toggle('active', link.getAttribute('data-page-link') === target);
+      });
+
+      if (updateHash) {
+        const nextHash = `#${target}`;
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, '', nextHash);
+        }
+      }
+
+      window.scrollTo(0, 0);
+
+      if (target === 'videos') {
+        if (!audio.paused) {
+          pausedByVideosPage = true;
+          pauseTrack(false);
+        }
+      } else {
+        if (prevPage === 'videos' && videoModal.classList.contains('active')) {
+          closeModal();
+        }
+        if ((pausedByVideosPage || audio.paused) && !userPaused) {
+          pausedByVideosPage = false;
+          maybePlayBackgroundBilaWasi();
+        }
+      }
+    }
+
+    pageLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(link.getAttribute('data-page-link'));
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashPage = window.location.hash.replace('#', '').toLowerCase();
+      if (VALID_PAGES.includes(hashPage)) {
+        showPage(hashPage, false);
+      }
+    });
+
+
+    /* --- VIDEO COLLAGE & ON-PAGE VISUAL MODAL --- */
     const videos = [
       {
         bg: "assets/images/thumbnails/dock-skyline.jpg",
-        bgPos: "center 58%",
-        label: "01 / 02 • OFFICIAL VISUAL",
-        title: "XPONENT — VISUAL SESSION",
+        label: "01 / 02 • MAIN VISUAL",
+        title: "BILA WASI",
         trackIdx: 0,
-        videoSrc: "assets/videos/xponent-session.mp4",
+        videoSrc: "assets/videos/Bila%20wasi.mp4",
         embedUrl: ""
       },
       {
         bg: "assets/images/thumbnails/transit-station.jpg",
-        bgPos: "center 35%",
-        label: "02 / 02 • AUDIO VISUALIZER",
-        title: "WHAT YOU NEED — FT. MABY",
-        trackIdx: 1,
-        videoSrc: "",
+        label: "02 / 02 • VISUAL",
+        title: "1+1",
+        trackIdx: 0,
+        videoSrc: "assets/videos/1+1.mp4",
         embedUrl: ""
       }
     ];
 
     let videoIndex = 0;
     let visualAnimId = null;
-    const bannerBg = document.getElementById('videoBannerBg');
-    const videoCaptionIndex = document.getElementById('videoCaptionIndex');
-    const videoCaptionTitle = document.getElementById('videoCaptionTitle');
-    const prevVideoBtn = document.getElementById('prevVideo');
-    const nextVideoBtn = document.getElementById('nextVideo');
-    const openVideoModalBtn = document.getElementById('openVideoModal');
     const heroWatchBtn = document.getElementById('heroWatchBtn');
     const videoModal = document.getElementById('videoModal');
     const closeVideoModalBtn = document.getElementById('closeVideoModal');
@@ -1577,14 +1758,6 @@
     const visualPlayToggle = document.getElementById('visualPlayToggle');
     const visualCanvas = document.getElementById('visualCanvas');
     const vctx = visualCanvas.getContext('2d');
-
-    function updateSlide() {
-      const current = videos[videoIndex];
-      bannerBg.style.backgroundImage = `url('${current.bg}')`;
-      bannerBg.style.backgroundPosition = current.bgPos || 'center';
-      videoCaptionIndex.textContent = current.label;
-      videoCaptionTitle.textContent = current.title;
-    }
 
     function drawVisualFrame(timestamp) {
       const width = visualCanvas.width = visualStage.clientWidth;
@@ -1608,10 +1781,11 @@
       visualAnimId = requestAnimationFrame(drawVisualFrame);
     }
 
-    function openVideoSession() {
+    function openVideoSession(index = videoIndex) {
+      videoIndex = index;
       const current = videos[videoIndex];
       if (current.videoSrc) {
-        pauseTrack();
+        pauseTrack(false);
         visualStage.style.display = 'none';
         videoFrame.style.display = 'none';
         videoFrame.src = '';
@@ -1623,7 +1797,7 @@
           vidPromise.catch(() => { });
         }
       } else if (current.embedUrl) {
-        pauseTrack();
+        pauseTrack(false);
         visualStage.style.display = 'none';
         localVideoPlayer.style.display = 'none';
         localVideoPlayer.pause();
@@ -1636,7 +1810,6 @@
         videoFrame.src = '';
         visualStage.style.display = 'flex';
         visualStage.style.backgroundImage = `url('${current.bg}')`;
-        visualStage.style.backgroundPosition = current.bgPos || 'center';
         modalVideoTag.textContent = `XPONENT • ${current.label}`;
         modalVideoTitle.textContent = current.title;
         loadTrack(current.trackIdx);
@@ -1659,26 +1832,20 @@
         cancelAnimationFrame(visualAnimId);
         visualAnimId = null;
       }
-      pauseTrack();
+      pauseTrack(false);
     }
 
-    prevVideoBtn.addEventListener('click', () => {
-      videoIndex = (videoIndex - 1 + videos.length) % videos.length;
-      updateSlide();
+    document.querySelectorAll('.video-card[data-video]').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.getAttribute('data-video'), 10);
+        openVideoSession(idx);
+      });
     });
-
-    nextVideoBtn.addEventListener('click', () => {
-      videoIndex = (videoIndex + 1) % videos.length;
-      updateSlide();
-    });
-
-    openVideoModalBtn.addEventListener('click', openVideoSession);
 
     heroWatchBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      videoIndex = 0;
-      updateSlide();
-      openVideoSession();
+      showPage('videos');
+      openVideoSession(0);
     });
 
     visualPlayToggle.addEventListener('click', () => {
@@ -1686,7 +1853,7 @@
         playTrack(true);
         visualPlayToggle.textContent = 'PAUSE SESSION';
       } else {
-        pauseTrack();
+        pauseTrack(true);
         visualPlayToggle.textContent = 'RESUME SESSION';
       }
     });
@@ -1741,7 +1908,25 @@
       if (e.target === photoModal) closePhotoLightbox();
     });
 
-    updateSlide();
+    // Initialize active page from URL hash and enable background Bila Wasi playback on non-video pages
+    const initialHashPage = window.location.hash.replace('#', '').toLowerCase();
+    showPage(VALID_PAGES.includes(initialHashPage) ? initialHashPage : 'home', false);
+
+    // Attempt background playback on non-video pages and unlock cleanly on first gesture if browser blocks autoplay
+    maybePlayBackgroundBilaWasi();
+    function removeUnlockListeners() {
+      document.removeEventListener('click', unlockBackgroundAudio);
+      document.removeEventListener('keydown', unlockBackgroundAudio);
+    }
+    function unlockBackgroundAudio(e) {
+      if (e.target && e.target.closest('.play-trigger, .stream-action, #playPauseBtn, #prevTrack, #nextTrack, #playCatalogBtn, #heroWatchBtn, .video-card')) {
+        return;
+      }
+      maybePlayBackgroundBilaWasi();
+    }
+    audio.addEventListener('play', removeUnlockListeners, { once: true });
+    document.addEventListener('click', unlockBackgroundAudio);
+    document.addEventListener('keydown', unlockBackgroundAudio);
   </script>
 
 </body>
