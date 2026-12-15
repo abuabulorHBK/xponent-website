@@ -50,7 +50,7 @@ if [[ -f "assets/images/hero/xponent-hero.jpg" ]]; then
   convert_image_webp "assets/images/hero/xponent-hero.jpg" "assets/images/covers/bila-wasi.webp" 1024 true
 fi
 
-for name in mind-your-business what-you-need close-your-eyes ravan tariq-glitching; do
+for name in mind-your-business what-you-need close-your-eyes ravan wagwan; do
   if [[ -f "assets/images/covers/${name}.jpg" ]]; then
     convert_image_webp "assets/images/covers/${name}.jpg" "assets/images/covers/${name}.webp" 1024 true
   fi
@@ -140,7 +140,7 @@ tracks = [
     ("what-you-need", "assets/audio/stream/xponent-ft-maby-what-you-need.mp3"),
     ("close-your-eyes", "assets/audio/stream/close-your-eyes.mp3"),
     ("ravan", "assets/audio/downloads/ravan.mp3"),
-    ("tariq-glitching", "assets/audio/downloads/tariq-glitching.mp3"),
+    ("wagwan", "assets/audio/downloads/wagwan.mp3"),
     ("1-plus-1", "assets/audio/stream/1-plus-1.mp3" if os.path.exists("assets/audio/stream/1-plus-1.mp3") else "assets/audio/stream/1-plus-1.m4a"),
 ]
 

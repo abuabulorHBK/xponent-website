@@ -25,7 +25,7 @@ import {
 let currentPage = 'home';
 let pageNavigationReady = false;
 let vaultUnlocked = false;
-let activeLinerTrackIndex = 0;
+let activeLinerTrackIndex = SITE_CONFIG.featuredTrackIndex;
 
 // Video Modal State
 let videoIndex = 0;
@@ -179,7 +179,7 @@ function renderSpecimenCatalogue() {
       interlude.innerHTML = `
         <div class="interlude-headline">
           STORIES IN <img class="inline-thumb" src="assets/images/covers/bila-wasi.webp" alt=""> <br>
-          EVERY <img class="inline-thumb" src="assets/images/covers/what-you-need.webp" alt=""> FREQUENCY
+          EVERY <img class="inline-thumb" src="assets/images/covers/what-you-need.png" alt=""> FREQUENCY
         </div>
         <div class="interlude-stamp">ORIGINAL MASTER &bull; DIRECT STREAM</div>
       `;
@@ -215,13 +215,18 @@ function renderSpecimenCatalogue() {
 function renderHeroFallbackAndCrateFallback() {
   const heroFallback = document.getElementById('heroFallbackStage');
   if (heroFallback) {
-    heroFallback.innerHTML = SITE_CONFIG.tracks
-      .filter((t) => !t.isVault)
-      .slice(0, 3)
+    const featuredTrack = SITE_CONFIG.tracks[SITE_CONFIG.featuredTrackIndex];
+    const heroTracks = [
+      featuredTrack,
+      ...SITE_CONFIG.tracks
+        .filter((track) => !track.isVault && track.index !== featuredTrack.index)
+        .slice(0, 2)
+    ];
+    heroFallback.innerHTML = heroTracks
       .map(
         (t) =>
           `<button type="button" class="play-trigger" data-track="${t.index}" style="border:1px solid var(--ink);background:none;padding:0;cursor:pointer;" aria-label="Play ${t.title}">
-            <img src="${t.cover}" alt="${t.title}" style="width:92px;height:92px;object-fit:cover;display:block;">
+            <img src="${t.cover}" alt="${t.title}" decoding="async" style="width:92px;height:92px;object-fit:cover;display:block;">
           </button>`
       )
       .join('');
@@ -231,7 +236,7 @@ function renderHeroFallbackAndCrateFallback() {
   if (crateFallback) {
     crateFallback.innerHTML = SITE_CONFIG.tracks
       .filter((t) => !t.isVault || vaultUnlocked)
-      .map((t) => `<img class="crate-fallback-card" src="${t.cover}" alt="${t.title}">`)
+      .map((t) => `<img class="crate-fallback-card" src="${t.cover}" alt="${t.title}" loading="lazy" decoding="async">`)
       .join('');
   }
 }
@@ -243,7 +248,7 @@ function renderVideosAndPhotos() {
       .map(
         (vid) => `
       <button type="button" class="video-card" data-video="${vid.index}" aria-label="Play ${vid.title} Video">
-        <img src="${vid.bg}" alt="${vid.title} Visual" loading="lazy">
+        <img src="${vid.bg}" alt="${vid.title} Visual" loading="lazy" decoding="async">
         <video class="video-hover-preview" muted loop playsinline webkit-playsinline preload="none" data-preview-src="${vid.previewSrc}"></video>
         <div class="video-play-circle" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
@@ -288,7 +293,7 @@ function renderVideosAndPhotos() {
       .map(
         (photo, idx) => `
       <div class="photo-tile" data-photo="${idx}" data-parallax-speed="${photo.speed}">
-        <img src="${photo.src}" alt="${photo.alt}" loading="lazy">
+        <img src="${photo.src}" alt="${photo.alt}" loading="lazy" decoding="async">
         <span class="photo-tile-caption">${photo.alt}</span>
       </div>
     `
@@ -781,11 +786,7 @@ function boot() {
 
   // Hero & Catalog actions
   document.getElementById('heroPlayBtn')?.addEventListener('click', () => {
-    toggleTrack(0);
-  });
-  document.getElementById('heroWatchBtn')?.addEventListener('click', () => {
-    scrollToSection('videos');
-    openVideoSession(0);
+    toggleTrack(SITE_CONFIG.featuredTrackIndex);
   });
   document.getElementById('playCatalogBtn')?.addEventListener('click', () => {
     const plat = getSelectedPlatform();

@@ -7,7 +7,7 @@ const FALLBACK_WAVEFORM = Array.from({ length: 72 }, (_, i) =>
 );
 
 let tracks = SITE_CONFIG.tracks;
-let trackIndex = 0;
+let trackIndex = SITE_CONFIG.featuredTrackIndex;
 let userPaused = false;
 let selectedPlatform = 'web';
 let waveformsMap = {};
@@ -725,7 +725,7 @@ export function initAudio(customHooks = {}) {
     playNextTrack();
   });
 
-  loadTrack(0);
+  loadTrack(SITE_CONFIG.featuredTrackIndex);
   setPlatformSelection(selectedPlatform);
   loadWaveforms();
 }

@@ -7,7 +7,7 @@ let renderer = null;
 let scene = null;
 let camera = null;
 let rimLight = null;
-let targetRimColor = new THREE.Color(SITE_CONFIG.tracks[0].accent);
+let targetRimColor = new THREE.Color(SITE_CONFIG.tracks[SITE_CONFIG.featuredTrackIndex].accent);
 let artifacts = [];
 let vaultUnlocked = false;
 let playingTrackIdx = -1;
@@ -17,6 +17,24 @@ let smoothPointer = new THREE.Vector2(0, 0);
 let raycaster = null;
 let hoveredArtifactIndex = -1;
 let onArtifactClickCb = null;
+let heroSequenceStartedAt = 0;
+let heroArchiveCabinet = null;
+
+const HERO_FLOAT_DURATION = 5000;
+const HERO_FEATURE_DURATION = 1100;
+const HERO_CABINET_ARRIVAL_DURATION = 650;
+const HERO_STORAGE_DURATION = 2200;
+const HERO_CABINET_START = HERO_FLOAT_DURATION + HERO_FEATURE_DURATION;
+const HERO_STORAGE_START = HERO_CABINET_START + HERO_CABINET_ARRIVAL_DURATION;
+
+const HERO_ARCHIVE_SLOTS = [
+  new THREE.Vector3(-0.38, 0.22, 0.18),
+  new THREE.Vector3(0, 0.22, 0.18),
+  new THREE.Vector3(0.38, 0.22, 0.18),
+  new THREE.Vector3(-0.38, -0.22, 0.18),
+  new THREE.Vector3(0, -0.22, 0.18),
+  new THREE.Vector3(0.38, -0.22, 0.18)
+];
 
 // Act 5 Finale 3D Wire Record Crate
 let crateRenderer = null;
@@ -328,6 +346,37 @@ function getVisibleWorldHeight(zPlane = 0) {
   return 2 * Math.tan(vFov / 2) * dist;
 }
 
+function createHeroArchiveCabinet() {
+  const cabinet = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({
+    color: 0x29211d,
+    roughness: 0.72,
+    metalness: 0.12
+  });
+  const trimMat = new THREE.MeshStandardMaterial({
+    color: 0x9b8064,
+    roughness: 0.42,
+    metalness: 0.42
+  });
+
+  const addPanel = (width, height, depth, x, y, z, material) => {
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
+    panel.position.set(x, y, z);
+    cabinet.add(panel);
+  };
+
+  addPanel(1.3, 0.88, 0.06, 0, 0, -0.22, bodyMat);
+  addPanel(0.07, 0.96, 0.5, -0.615, 0, 0, bodyMat);
+  addPanel(0.07, 0.96, 0.5, 0.615, 0, 0, bodyMat);
+  addPanel(1.3, 0.07, 0.5, 0, 0.445, 0, bodyMat);
+  addPanel(1.3, 0.07, 0.5, 0, -0.445, 0, bodyMat);
+  addPanel(1.16, 0.035, 0.42, 0, 0, 0.02, trimMat);
+  addPanel(1.18, 0.025, 0.045, 0, 0.39, 0.24, trimMat);
+  addPanel(1.18, 0.025, 0.045, 0, -0.39, 0.24, trimMat);
+
+  return cabinet;
+}
+
 function initCrateScene(textureLoader) {
   const crateCanvas = document.getElementById('crateCanvas');
   if (!crateCanvas) return;
@@ -428,17 +477,27 @@ function initCrateScene(textureLoader) {
     crateGroup.add(item.group);
   });
 
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        crateVisible = entries[0]?.isIntersecting || false;
-      },
-      { threshold: 0.05 }
-    );
-    obs.observe(crateCanvas);
-  } else {
-    crateVisible = true;
+  crateVisible = true;
+}
+
+function observeCrateScene(textureLoader) {
+  const crateCanvas = document.getElementById('crateCanvas');
+  if (!crateCanvas) return;
+
+  if (!('IntersectionObserver' in window)) {
+    initCrateScene(textureLoader);
+    return;
   }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      initCrateScene(textureLoader);
+    },
+    { rootMargin: '400px 0px', threshold: 0 }
+  );
+  observer.observe(crateCanvas);
 }
 
 function updateCrateSize() {
@@ -466,34 +525,49 @@ function animate(now) {
   const vh = window.innerHeight || 900;
 
   const heroEl = document.getElementById('home');
-  const manifestoEl = document.getElementById('manifesto');
   const musicEl = document.getElementById('music');
   const curtainEl = document.getElementById('curtainAct');
 
   const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
-  const manifestoRect = manifestoEl ? manifestoEl.getBoundingClientRect() : null;
   const musicRect = musicEl ? musicEl.getBoundingClientRect() : null;
   const curtainRect = curtainEl ? curtainEl.getBoundingClientRect() : null;
 
-  const inAct1 = heroRect ? heroRect.bottom > vh * 0.35 : scrollY < vh;
-  const inAct2 = !inAct1 && (manifestoRect ? manifestoRect.bottom > vh * 0.22 : false);
+  const inAct1 = heroRect ? heroRect.top >= 0 && heroRect.bottom > 0 : scrollY <= 0;
   const curtainCovering = curtainRect ? curtainRect.top <= 0 && curtainRect.bottom >= vh : false;
+  const heroSequenceElapsed = heroSequenceStartedAt
+    ? Math.max(0, now - heroSequenceStartedAt)
+    : 0;
 
   // Compute orbit anchor targets for Act 1
   const orbitAngles = [0, 1.05, 2.1, 3.15, 4.2, 5.25];
   const worldH = getVisibleWorldHeight(0);
   const worldW = worldH * camera.aspect;
   const isPortrait = camera.aspect < 0.75;
+  const isNarrowPortrait = window.innerHeight > window.innerWidth;
+  const isMobile = window.innerWidth <= 768;
   const radiusX = isPortrait ? Math.min(worldW * 0.36, 2.2) : Math.min(worldW * 0.34, 4.4);
   const radiusY = isPortrait ? Math.min(worldH * 0.25, 2.65) : Math.min(worldH * 0.28, 2.35);
+  const cabinetScale = isNarrowPortrait ? 0.25 : isMobile ? 0.55 : 0.62;
+  const cabinetX = worldW * (isNarrowPortrait ? 0.22 : 0.34);
+  const cabinetY = isNarrowPortrait ? -worldH * 0.13 : -worldH * 0.225;
+  const cabinetProgress = THREE.MathUtils.clamp(
+    (heroSequenceElapsed - HERO_CABINET_START) / HERO_CABINET_ARRIVAL_DURATION,
+    0,
+    1
+  );
+
+  if (heroArchiveCabinet) {
+    heroArchiveCabinet.visible = inAct1 && heroSequenceElapsed >= HERO_CABINET_START;
+    heroArchiveCabinet.position.set(cabinetX, cabinetY, 0.2);
+    heroArchiveCabinet.rotation.y = -0.08;
+    heroArchiveCabinet.scale.setScalar(cabinetScale * cabinetProgress);
+  }
 
   const dockElements = new Map();
   document.querySelectorAll('[data-specimen-dock]').forEach((el) => {
     const idx = parseInt(el.getAttribute('data-specimen-dock'), 10);
     dockElements.set(idx, el);
   });
-
-  const isMobile = window.innerWidth <= 768;
 
   artifacts.forEach((art) => {
     const idx = art.track.index;
@@ -509,12 +583,13 @@ function animate(now) {
     let visible = !curtainCovering;
 
     if (inAct1 && !art.track.isVault) {
-      // Act 1: 6 orbiting floating artifacts in Hero
+      // Let the catalogue orbit before featuring the latest release.
       const baseAngle = orbitAngles[idx % orbitAngles.length] + t * 0.14;
       const rx = idx === 0 ? 0 : Math.cos(baseAngle) * radiusX;
       const ry = idx === 0 ? 0.18 + Math.sin(t * 0.9) * 0.1 : Math.sin(baseAngle) * radiusY;
       const rz = idx === 0 ? 0.65 : Math.sin(baseAngle * 1.3) * 0.75 - 0.3;
-      targetPos.set(rx, ry, rz);
+      const orbitPosition = new THREE.Vector3(rx, ry, rz);
+      targetPos.copy(orbitPosition);
       targetRot.set(
         Math.sin(t * 0.6 + idx) * 0.18 + smoothPointer.y * 0.25,
         Math.cos(t * 0.5 + idx) * 0.28 + smoothPointer.x * 0.35,
@@ -524,26 +599,41 @@ function animate(now) {
         ? (isPortrait ? 0.78 : isMobile ? 0.92 : 1.24)
         : (isPortrait ? 0.48 : isMobile ? 0.62 : 0.88);
       if (hoveredArtifactIndex === idx) targetScale *= 1.09;
-    } else if (inAct2) {
-      // Act 2: Lead Bila Wasi vinyl glides across center manifesto + bold headline
-      if (idx === 0) {
-        const progress = manifestoRect
-          ? THREE.MathUtils.clamp((vh - manifestoRect.top) / (manifestoRect.height + vh * 0.5), 0, 1)
-          : 0.5;
-        targetPos.set(
-          Math.sin(progress * Math.PI) * (isMobile ? 0.15 : 0.45) + smoothPointer.x * 0.3,
-          (0.35 - progress * 0.7) * 1.1,
-          0.9
-        );
-        targetRot.set(
-          0.16 + smoothPointer.y * 0.22,
-          -0.38 + progress * Math.PI * 1.35 + smoothPointer.x * 0.3,
-          Math.sin(progress * Math.PI) * 0.14
-        );
-        targetScale = isMobile ? 0.96 : 1.32;
-      } else {
-        visible = false;
-        targetPos.set((idx - 3) * 3.5, -worldH, -2);
+
+      if (heroSequenceElapsed >= HERO_FLOAT_DURATION && heroSequenceElapsed < HERO_STORAGE_START) {
+        if (idx === SITE_CONFIG.featuredTrackIndex) {
+          const featureProgress = THREE.MathUtils.clamp(
+            (heroSequenceElapsed - HERO_FLOAT_DURATION) / HERO_FEATURE_DURATION,
+            0,
+            1
+          );
+          const easedFeatureProgress = featureProgress * featureProgress * (3 - 2 * featureProgress);
+          targetPos.lerpVectors(orbitPosition, new THREE.Vector3(0, 0.12, 1.2), easedFeatureProgress);
+          targetRot.set(0.08, -0.2 * easedFeatureProgress, 0);
+          targetScale = THREE.MathUtils.lerp(targetScale, 1.45, easedFeatureProgress);
+        }
+      } else if (heroSequenceElapsed >= HERO_STORAGE_START) {
+        const slot = HERO_ARCHIVE_SLOTS[idx];
+        if (slot) {
+          const slotPosition = new THREE.Vector3(
+            cabinetX + slot.x * cabinetScale,
+            cabinetY + slot.y * cabinetScale,
+            0.2 + slot.z * cabinetScale
+          );
+          const storageProgress = THREE.MathUtils.clamp(
+            (heroSequenceElapsed - HERO_STORAGE_START) / HERO_STORAGE_DURATION,
+            0,
+            1
+          );
+          const easedStorageProgress = storageProgress * storageProgress * (3 - 2 * storageProgress);
+          targetPos.lerpVectors(orbitPosition, slotPosition, easedStorageProgress);
+          targetRot.x *= 1 - easedStorageProgress;
+          targetRot.y *= 1 - easedStorageProgress;
+          targetRot.z *= 1 - easedStorageProgress;
+          targetScale = THREE.MathUtils.lerp(targetScale, 0.14 * cabinetScale, easedStorageProgress);
+        } else {
+          visible = false;
+        }
       }
     } else if (musicRect && musicRect.bottom > -120 && !curtainCovering) {
       // Act 3: World-space docking into [data-specimen-dock="N"]
@@ -599,7 +689,8 @@ function animate(now) {
       art.currentScale = targetScale;
       art.initialized = true;
     } else {
-      const lerpAmt = inAct1 || inAct2 ? 0.08 : 0.22;
+      const isStoringArtwork = inAct1 && heroSequenceElapsed >= HERO_STORAGE_START;
+      const lerpAmt = isStoringArtwork ? 0.12 : inAct1 ? 0.08 : 0.22;
       art.currentPos.lerp(targetPos, lerpAmt);
       art.currentRot.x = THREE.MathUtils.lerp(art.currentRot.x, targetRot.x, lerpAmt);
       art.currentRot.y = THREE.MathUtils.lerp(art.currentRot.y, targetRot.y, lerpAmt);
@@ -612,8 +703,11 @@ function animate(now) {
     art.group.scale.setScalar(art.currentScale);
   });
 
-  if (!curtainCovering) {
+  const hasVisibleArtifacts = artifacts.some((art) => art.group.visible);
+  if (!curtainCovering && hasVisibleArtifacts) {
     renderer.render(scene, camera);
+  } else if (!curtainCovering) {
+    renderer.clear();
   }
 
   // Render Act 5 Finale 3D Wire Record Crate when visible
@@ -710,8 +804,11 @@ export function initStage3D({ onArtifactClick } = {}) {
     scene.add(art.group);
     return art;
   });
+  heroArchiveCabinet = createHeroArchiveCabinet();
+  heroArchiveCabinet.visible = false;
+  scene.add(heroArchiveCabinet);
 
-  initCrateScene(textureLoader);
+  observeCrateScene(textureLoader);
   raycaster = new THREE.Raycaster();
 
   const heroSection = document.getElementById('home');
@@ -777,6 +874,7 @@ export function initStage3D({ onArtifactClick } = {}) {
   window.addEventListener('resize', handleResize);
   window.visualViewport?.addEventListener('resize', handleResize);
 
+  heroSequenceStartedAt = performance.now();
   mainRafId = requestAnimationFrame(animate);
   return { fallback: false };
 }
