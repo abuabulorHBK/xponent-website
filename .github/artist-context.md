@@ -13,7 +13,8 @@ Use this file as shared context when a skill is applied to XPONENT. Keep sourced
 - Public artist name: **XPONENT**; social handle: **@ther3al_xponent**.
 - The linked Spotify profile describes XPONENT as Toronto-based and identifies Amapiano, rap, Afro-fusion, Swahili storytelling, and music for the diaspora as parts of the artist's work.
 - The artist's own website describes XPONENT as an independent artist and “sonic architect.” The site presents music through an editorial archive / physical-artifact concept.
-- The official site catalogue lists “Bila Wasi (Mastered),” “Mind Your Business,” “What You Need” (feat. Maby), “Close Your Eyes,” “Ravan,” “Wagwan,” and the “1+1 (Vault Edition)” archive item.
+- The artist's team confirms “Bila Wasi (Mastered)” is not released and has asked for it to be removed from the public website. Do not publish it in the catalogue, copy, or metadata until release is confirmed.
+- The public site catalogue includes “Mind Your Business,” “What You Need” (feat. Maby), “Close Your Eyes,” “Ravan,” “Wagwan,” and the “1+1 (Vault Edition)” archive item.
 - The artist's team confirms these release dates: “Close Your Eyes” — October 30, 2026; “Mind Your Business” — May 22, 2026; “What You Need” — December 25, 2025; “Ravan” — September 12, 2025; and “Wagwan” — June 10, 2025.
 - The site describes “Close Your Eyes” as a reflective, waterfront, late-night listening track and lists it at 96 BPM. Treat this as the site's copy, not an independently verified musical analysis.
 

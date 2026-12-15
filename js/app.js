@@ -69,7 +69,7 @@ function generateBarcodeSVG(catalogId) {
 }
 
 function buildSpecimenCard(track, layoutVariant) {
-  const numLabel = String(track.index + 1).padStart(2, '0');
+  const numLabel = track.isVault ? '07' : String(track.index + 1).padStart(2, '0');
   const article = document.createElement('article');
   article.className = `specimen-card layout-${layoutVariant}`;
   article.dataset.card = String(track.index);
@@ -172,13 +172,13 @@ function renderSpecimenCatalogue() {
   publicTracks.forEach((track, idx) => {
     container.appendChild(buildSpecimenCard(track, layouts[idx % layouts.length]));
 
-    // Editorial interlude between #03 and #04
+    // Editorial interlude after the featured release.
     if (idx === 2) {
       const interlude = document.createElement('div');
       interlude.className = 'editorial-interlude';
       interlude.innerHTML = `
         <div class="interlude-headline">
-          STORIES IN <img class="inline-thumb" src="assets/images/covers/bila-wasi.webp" alt=""> <br>
+          STORIES IN <img class="inline-thumb" src="assets/images/covers/close-your-eyes.png" alt=""> <br>
           EVERY <img class="inline-thumb" src="assets/images/covers/what-you-need.png" alt=""> FREQUENCY
         </div>
         <div class="interlude-stamp">ORIGINAL MASTER &bull; DIRECT STREAM</div>
@@ -689,7 +689,7 @@ function handleHashRoute(hashStr) {
       if (found.isVault && !vaultUnlocked) unlockVault();
       const cardEl = document.getElementById(`specimen-${found.slug}`);
       cardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      loadTrack(found.index);
+      if (found.index !== getCurrentTrackIndex()) loadTrack(found.index);
       openLinerNotesDrawer(found.index, false);
       setActiveNav('music');
       return;
@@ -974,8 +974,9 @@ function boot() {
   initScrollObservers();
 
   if (window.location.hash) {
-    setTimeout(() => handleHashRoute(window.location.hash), 60);
+    handleHashRoute(window.location.hash);
   }
+  playTrack(false, true);
   pageNavigationReady = true;
   if (getAnalyticsChoice() === 'accepted') trackPageView(currentPage);
 }

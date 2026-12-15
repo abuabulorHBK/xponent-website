@@ -35,6 +35,7 @@ const nextTrackBtn = document.getElementById('nextTrack');
 const playerTitle = document.getElementById('playerTitle');
 const playerArtist = document.getElementById('playerArtist');
 const playerCover = document.getElementById('playerCover');
+const playbackStatus = document.getElementById('audioPlaybackStatus');
 const progressBar = document.getElementById('progressBar');
 const progressFill = document.getElementById('progressFill');
 const mobileProgressBar = document.getElementById('mobileProgressBar');
@@ -372,6 +373,7 @@ export function renderWaveformSVG(container, slug, progressRatio = 0, onSeek = n
 
 export function loadTrack(index) {
   if (index < 0 || index >= tracks.length) return;
+  if (playbackStatus) playbackStatus.hidden = true;
   const previousTrackIndex = trackIndex;
   trackIndex = index;
   const track = tracks[trackIndex];
@@ -404,16 +406,33 @@ export function loadTrack(index) {
   hooks.onTrackChange(track, trackIndex);
 }
 
-export function playTrack(keepModalOpen = false) {
+export function playTrack(keepModalOpen = false, isAutoplayAttempt = false) {
   if (!keepModalOpen) {
     hooks.onCloseVideoModal();
   }
-  ensureAudioGraph();
+  if (!isAutoplayAttempt) ensureAudioGraph();
   userPaused = false;
   const playPromise = audio.play();
   if (playPromise && typeof playPromise.catch === 'function') {
-    playPromise.catch(() => {
+    playPromise.catch((error) => {
       syncVisualPlaybackState();
+      if (error?.name === 'AbortError') return;
+      if (error?.name === 'NotAllowedError') {
+        if (playbackStatus) {
+          playbackStatus.textContent = isAutoplayAttempt
+            ? trackIndex === SITE_CONFIG.featuredTrackIndex
+              ? 'Your browser blocked autoplay. Tap PLAY CLOSE YOUR EYES to start listening.'
+              : 'Your browser blocked autoplay. Tap the player’s Play button to start listening.'
+            : 'Playback was blocked. Check your browser’s sound permissions and try the player again.';
+          playbackStatus.hidden = false;
+        }
+        return;
+      }
+      console.error(`Could not play ${tracks[trackIndex].title}:`, error);
+      if (playbackStatus) {
+        playbackStatus.textContent = `Could not play ${tracks[trackIndex].title}. Use the audio controls to try again.`;
+        playbackStatus.hidden = false;
+      }
     });
   }
   syncVisualPlaybackState();
@@ -663,7 +682,7 @@ export function initAudio(customHooks = {}) {
   });
 
   audio.addEventListener('play', () => {
-    ensureAudioGraph();
+    if (playbackStatus) playbackStatus.hidden = true;
     syncVisualPlaybackState();
     updateMediaSessionPosition(true);
     trackEvent('audio_play', { track: tracks[trackIndex].title, page: hooks.getCurrentPage() });

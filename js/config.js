@@ -11,7 +11,7 @@ export const POSTHOG_CONFIG = {
 
 export const SITE_CONFIG = {
   siteUrl: 'https://xponentmusic.com',
-  featuredTrackIndex: 3,
+  featuredTrackIndex: 2,
   bookingEmail: 'booking@xponentmusic.com',
   epkUrl: 'assets/epk/Xponent-Press-Kit.zip',
   newsletterEndpoint: '',
@@ -43,30 +43,6 @@ export const SITE_CONFIG = {
   tracks: [
     {
       index: 0,
-      slug: 'bila-wasi',
-      catalogId: 'XPN-001',
-      artifactType: 'vinyl',
-      isVault: false,
-      badge: 'Catalogue',
-      title: 'BILA WASI (MASTERED)',
-      artist: 'Xponent',
-      year: '2026',
-      bpm: 118,
-      duration: '02:13',
-      format: '12" Matte Vinyl / 24-bit Master',
-      accent: '#e63946',
-      glow: 'rgba(230, 57, 70, 0.28)',
-      cover: 'assets/images/covers/bila-wasi.webp',
-      streamSrc: 'assets/audio/stream/bila-wasi-mastered.mp3',
-      downloadSrc: 'assets/audio/stream/bila-wasi-mastered.mp3',
-      downloadName: 'Xponent-Bila-Wasi-Mastered.mp3',
-      videoIndex: 0,
-      credits: 'Written, produced & mastered by Xponent',
-      story: 'Lead single pairing a relentless percussive pocket with widescreen atmospheric synth textures and unhurried vocal poise.',
-      links: { spotify: '', appleMusic: '', youtube: '', soundcloud: '' }
-    },
-    {
-      index: 1,
       slug: 'mind-your-business',
       catalogId: 'XPN-002',
       artifactType: 'vinyl',
@@ -91,7 +67,7 @@ export const SITE_CONFIG = {
       links: { spotify: '', appleMusic: '', youtube: '', soundcloud: '' }
     },
     {
-      index: 2,
+      index: 1,
       slug: 'what-you-need',
       catalogId: 'XPN-003',
       artifactType: 'jewelcase',
@@ -116,7 +92,7 @@ export const SITE_CONFIG = {
       links: { spotify: '', appleMusic: '', youtube: '', soundcloud: '' }
     },
     {
-      index: 3,
+      index: 2,
       slug: 'close-your-eyes',
       catalogId: 'XPN-004',
       artifactType: 'vinyl',
@@ -141,7 +117,7 @@ export const SITE_CONFIG = {
       links: { spotify: '', appleMusic: '', youtube: '', soundcloud: '' }
     },
     {
-      index: 4,
+      index: 3,
       slug: 'ravan',
       catalogId: 'XPN-005',
       artifactType: 'jewelcase',
@@ -166,7 +142,7 @@ export const SITE_CONFIG = {
       links: { spotify: '', appleMusic: '', youtube: '', soundcloud: '' }
     },
     {
-      index: 5,
+      index: 4,
       slug: 'wagwan',
       catalogId: 'XPN-006',
       artifactType: 'cassette',
@@ -191,7 +167,7 @@ export const SITE_CONFIG = {
       links: { spotify: '', appleMusic: '', youtube: '', soundcloud: '' }
     },
     {
-      index: 6,
+      index: 5,
       slug: '1-plus-1',
       catalogId: 'XPN-VLT',
       artifactType: 'cassette',
@@ -209,7 +185,7 @@ export const SITE_CONFIG = {
       streamSrc: 'assets/audio/stream/1-plus-1.mp3',
       downloadSrc: 'assets/audio/stream/1-plus-1.mp3',
       downloadName: 'Xponent-1-Plus-1.mp3',
-      videoIndex: 1,
+      videoIndex: 0,
       credits: 'Archive vault master by Xponent',
       story: 'Hidden archive recording unlocked straight from the studio reel—raw transit rhythm paired with the official 1+1 visual.',
       links: { spotify: '', appleMusic: '', youtube: '', soundcloud: '' }
@@ -218,21 +194,11 @@ export const SITE_CONFIG = {
   videos: [
     {
       index: 0,
-      bg: 'assets/images/thumbnails/dock-skyline.webp',
-      previewSrc: 'assets/videos/previews/bila-wasi-preview.mp4',
-      label: '01 / 02 • MAIN VISUAL',
-      title: 'BILA WASI',
-      trackIdx: 0,
-      videoSrc: 'assets/videos/bila-wasi.mp4',
-      embedUrl: ''
-    },
-    {
-      index: 1,
       bg: 'assets/images/thumbnails/transit-station.webp',
       previewSrc: 'assets/videos/previews/1-plus-1-preview.mp4',
-      label: '02 / 02 • VISUAL',
+      label: '01 / 01 • VISUAL',
       title: '1+1',
-      trackIdx: 6,
+      trackIdx: 5,
       videoSrc: 'assets/videos/1-plus-1.mp4',
       embedUrl: ''
     }

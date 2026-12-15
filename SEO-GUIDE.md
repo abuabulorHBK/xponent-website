@@ -70,6 +70,7 @@ Fragments are useful for navigation and sharing, but they are not separate index
 - Keep `robots.txt` available at the site root and confirm it does not block public pages or assets needed to render them.
 - Keep `sitemap.xml` available at the root and submit it in Google Search Console after deployment.
 - The current one-page sitemap should list the homepage only. Do not add `#music/...` fragment URLs as separate sitemap entries.
+- Keep unreleased music out of the public catalogue, visible copy, structured data, and sitemap. Add it only after the artist confirms it is released.
 - If adding a standalone release, press, or artist page, give it a stable URL, unique title and description, a self-referencing canonical, useful visible content, and appropriate structured data before adding it to the sitemap.
 
 ## Release metadata workflow

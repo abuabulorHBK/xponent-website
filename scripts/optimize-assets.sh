@@ -47,7 +47,6 @@ convert_image_webp() {
 echo "[1/5] Standardizing and optimizing images..."
 if [[ -f "assets/images/hero/xponent-hero.jpg" ]]; then
   convert_image_webp "assets/images/hero/xponent-hero.jpg" "assets/images/hero/xponent-hero.webp" 1600 false
-  convert_image_webp "assets/images/hero/xponent-hero.jpg" "assets/images/covers/bila-wasi.webp" 1024 true
 fi
 
 for name in mind-your-business what-you-need close-your-eyes ravan wagwan; do
@@ -75,9 +74,6 @@ if [[ -f "assets/images/gallery/fire high res hero photo.JPG" ]]; then
 fi
 
 echo "[2/5] Standardizing and deduplicating audio..."
-if [[ -f "assets/audio/stream/Bila Wasi (Mastered).mp3.mpeg" ]]; then
-  mv "assets/audio/stream/Bila Wasi (Mastered).mp3.mpeg" "assets/audio/stream/bila-wasi-mastered.mp3"
-fi
 if [[ -f "assets/audio/downloads/xponent-ft-maby-what-you-need.mp3" && -f "assets/audio/stream/xponent-ft-maby-what-you-need.mp3" ]]; then
   rm -f "assets/audio/downloads/xponent-ft-maby-what-you-need.mp3"
 fi
@@ -112,7 +108,6 @@ remux_video() {
   fi
 }
 
-remux_video "assets/videos/Bila wasi.mp4" "assets/videos/bila-wasi.mp4" "assets/videos/previews/bila-wasi-preview.mp4"
 remux_video "assets/videos/1+1.mp4" "assets/videos/1-plus-1.mp4" "assets/videos/previews/1-plus-1-preview.mp4"
 
 echo "[4/5] Removing superseded raw image originals..."
@@ -135,7 +130,6 @@ python3 - <<'PY'
 import array, json, os, subprocess, tempfile
 
 tracks = [
-    ("bila-wasi", "assets/audio/stream/bila-wasi-mastered.mp3"),
     ("mind-your-business", "assets/audio/stream/mind-your-business.mp3"),
     ("what-you-need", "assets/audio/stream/xponent-ft-maby-what-you-need.mp3"),
     ("close-your-eyes", "assets/audio/stream/close-your-eyes.mp3"),
